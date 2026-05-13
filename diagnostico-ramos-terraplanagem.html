@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Estratégico — Ramos Terraplanagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0a;
+    --bg-alt:#111111;
+    --bg-card:#161616;
+    --border:#222;
+    --border-light:#2a2a2a;
+    --text:#f5f5f5;
+    --text-dim:#a3a3a3;
+    --text-muted:#737373;
+    --accent:#ff6a13;
+    --accent-soft:#ffa257;
+    --accent-glow:rgba(255,106,19,.15);
+    --gold:#d4a64a;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .display{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:120px 0 80px;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 80% 20%,rgba(255,106,19,.12),transparent 50%),
+      radial-gradient(ellipse at 10% 80%,rgba(212,166,74,.06),transparent 50%),
+      linear-gradient(180deg,#0a0a0a 0%,#0d0d0d 100%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;
+    background:var(--accent-glow);
+    border:1px solid rgba(255,106,19,.3);
+    border-radius:100px;
+    font-size:13px;font-weight:600;
+    color:var(--accent-soft);
+    letter-spacing:.05em;text-transform:uppercase;
+    margin-bottom:32px;
+  }
+  .badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+  h1.hero-title{
+    font-size:clamp(40px,7vw,84px);
+    font-weight:800;
+    margin-bottom:24px;
+  }
+  h1.hero-title .accent{
+    background:linear-gradient(135deg,var(--accent) 0%,var(--gold) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{
+    font-size:clamp(17px,1.6vw,21px);
+    color:var(--text-dim);
+    max-width:680px;
+    margin-bottom:48px;
+  }
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:32px;
+    padding-top:32px;
+    border-top:1px solid var(--border);
+    max-width:680px;
+  }
+  .meta-item .label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+  .meta-item .value{font-size:16px;color:var(--text);font-weight:600}
+
+  /* ===== SECTIONS ===== */
+  section{padding:100px 0;position:relative}
+  .section-alt{background:var(--bg-alt)}
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;font-weight:600;
+    color:var(--accent);
+    text-transform:uppercase;letter-spacing:.15em;
+    margin-bottom:16px;
+  }
+  .section-number{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:14px;color:var(--text-muted);
+    margin-bottom:12px;letter-spacing:.1em;
+  }
+  h2.section-title{
+    font-size:clamp(32px,4.5vw,54px);
+    font-weight:700;
+    margin-bottom:20px;
+    max-width:900px;
+  }
+  .section-lead{
+    font-size:18px;color:var(--text-dim);
+    max-width:720px;margin-bottom:56px;
+  }
+
+  /* ===== CARDS / GRIDS ===== */
+  .grid{display:grid;gap:20px}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:32px;
+    transition:all .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .card:hover{border-color:var(--border-light);transform:translateY(-2px)}
+  .card-icon{
+    width:48px;height:48px;
+    background:var(--accent-glow);
+    border:1px solid rgba(255,106,19,.2);
+    border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;
+    margin-bottom:20px;
+  }
+  .card h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:20px;font-weight:600;
+    margin-bottom:12px;
+  }
+  .card p{color:var(--text-dim);font-size:15px}
+  .card ul{list-style:none;margin-top:12px}
+  .card ul li{
+    padding:6px 0 6px 22px;
+    position:relative;
+    color:var(--text-dim);font-size:15px;
+  }
+  .card ul li::before{
+    content:"";
+    position:absolute;left:0;top:14px;
+    width:8px;height:2px;background:var(--accent);
+  }
+
+  /* ===== CITY CARDS ===== */
+  .city-card{
+    background:linear-gradient(135deg,var(--bg-card) 0%,#1a1410 100%);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:28px;
+    position:relative;
+  }
+  .city-card::after{
+    content:"";
+    position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),transparent);
+    border-radius:16px 16px 0 0;
+  }
+  .city-name{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;font-weight:700;
+    margin-bottom:8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .city-name::before{content:"📍";font-size:18px}
+  .city-card ul{list-style:none}
+  .city-card ul li{
+    padding:5px 0;color:var(--text-dim);font-size:14px;
+    position:relative;padding-left:14px;
+  }
+  .city-card ul li::before{content:"›";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  /* ===== STATS / PILLARS ===== */
+  .pillar-list{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .pillar{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    padding:20px 24px;
+    border-radius:8px;
+    font-weight:500;
+  }
+
+  /* ===== BIG QUOTE ===== */
+  .pull-quote{
+    margin:80px auto;
+    max-width:900px;text-align:center;padding:0 24px;
+  }
+  .pull-quote .display{
+    font-size:clamp(28px,3.8vw,44px);
+    font-weight:600;line-height:1.25;
+  }
+  .pull-quote .display .hl{
+    background:linear-gradient(120deg,transparent 0%,transparent 40%,var(--accent-glow) 40%,var(--accent-glow) 95%,transparent 95%);
+    padding:0 6px;
+  }
+  .pull-quote .display em{
+    font-style:normal;
+    color:var(--accent-soft);
+  }
+
+  /* ===== SPLIT ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  @media(max-width:880px){.split{grid-template-columns:1fr;gap:32px}}
+  .split-col h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:24px;font-weight:600;
+    margin-bottom:20px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .split-col h3 .icon{
+    width:36px;height:36px;border-radius:10px;
+    background:var(--accent-glow);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:18px;
+  }
+  .checklist{list-style:none}
+  .checklist li{
+    padding:10px 0 10px 28px;position:relative;
+    color:var(--text-dim);font-size:15px;
+    border-bottom:1px dashed var(--border);
+  }
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{
+    content:"";
+    position:absolute;left:0;top:18px;
+    width:14px;height:8px;
+    border-left:2px solid var(--accent);
+    border-bottom:2px solid var(--accent);
+    transform:rotate(-45deg);
+  }
+
+  /* ===== CRITICAL POINTS ===== */
+  .crit-grid{display:grid;gap:16px}
+  .crit-item{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:28px 32px;
+    display:grid;grid-template-columns:60px 1fr;gap:24px;align-items:start;
+    transition:all .3s;
+  }
+  .crit-item:hover{border-color:rgba(255,106,19,.3)}
+  .crit-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:36px;font-weight:700;
+    color:var(--accent);
+    line-height:1;
+  }
+  .crit-body h4{
+    font-size:19px;font-weight:600;margin-bottom:10px;
+    font-family:'Space Grotesk',sans-serif;
+  }
+  .crit-body p{color:var(--text-dim);font-size:15px}
+
+  /* ===== CONCLUSION ===== */
+  .conclusion{
+    background:
+      radial-gradient(ellipse at center,rgba(255,106,19,.1),transparent 70%),
+      linear-gradient(180deg,var(--bg) 0%,#120a04 100%);
+    padding:120px 0;
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .conclusion::before{
+    content:"";
+    position:absolute;inset:0;
+    background:
+      radial-gradient(circle at 20% 30%,rgba(255,106,19,.08),transparent 40%),
+      radial-gradient(circle at 80% 70%,rgba(212,166,74,.05),transparent 40%);
+  }
+  .conclusion-inner{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:0 24px}
+  .conclusion h2{
+    font-size:clamp(34px,5vw,60px);
+    font-weight:700;
+    margin-bottom:24px;
+  }
+  .conclusion h2 .highlight{
+    color:var(--accent);
+    display:inline-block;
+  }
+  .conclusion p{font-size:19px;color:var(--text-dim);margin-bottom:48px}
+  .outcomes{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;margin-top:48px;
+  }
+  .outcome{
+    background:rgba(255,255,255,.03);
+    border:1px solid var(--border-light);
+    backdrop-filter:blur(10px);
+    padding:24px;border-radius:12px;
+  }
+  .outcome .icon{font-size:24px;margin-bottom:10px;display:block}
+  .outcome .text{font-weight:600;font-size:15px}
+
+  /* ===== CTA ===== */
+  .cta-section{
+    padding:80px 0 120px;
+    text-align:center;
+    background:var(--bg);
+  }
+  .cta-card{
+    max-width:780px;margin:0 auto;
+    background:linear-gradient(135deg,var(--bg-card) 0%,#1a1207 100%);
+    border:1px solid rgba(255,106,19,.25);
+    border-radius:24px;padding:60px 40px;
+    position:relative;overflow:hidden;
+  }
+  .cta-card::before{
+    content:"";position:absolute;top:-50%;right:-20%;
+    width:400px;height:400px;
+    background:radial-gradient(circle,var(--accent-glow),transparent 70%);
+    pointer-events:none;
+  }
+  .cta-card h2{
+    font-size:clamp(28px,3.6vw,40px);
+    margin-bottom:16px;font-weight:700;
+    position:relative;
+  }
+  .cta-card p{color:var(--text-dim);font-size:17px;margin-bottom:32px;position:relative}
+  .cta-btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--accent) 0%,#ff8a3d 100%);
+    color:#0a0a0a;
+    padding:18px 40px;
+    border-radius:100px;
+    font-weight:700;font-size:16px;
+    text-decoration:none;
+    transition:all .3s;
+    box-shadow:0 8px 32px rgba(255,106,19,.3);
+    position:relative;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(255,106,19,.45)}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:48px 0;
+    border-top:1px solid var(--border);
+    text-align:center;color:var(--text-muted);font-size:13px;
+  }
+  footer .footer-brand{color:var(--text);font-weight:600;margin-bottom:6px}
+
+  /* ===== ANIM ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .fade-in{animation:fadeUp .8s ease forwards}
+
+  /* MOBILE */
+  @media(max-width:640px){
+    .hero{padding:80px 0 60px}
+    section{padding:70px 0}
+    .card,.crit-item{padding:24px}
+    .crit-item{grid-template-columns:1fr;gap:8px}
+    .cta-card{padding:40px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="badge"><span class="badge-dot"></span>Diagnóstico Estratégico Confidencial</div>
+    <h1 class="hero-title display">
+      Da força operacional<br>
+      à <span class="accent">liderança regional</span><br>
+      do sudoeste do Paraná.
+    </h1>
+    <p class="hero-sub">
+      Análise completa de mercado, concorrência e oportunidades digitais para a
+      <strong style="color:var(--text)">Ramos Terraplanagem</strong> — preparado com base no posicionamento atual,
+      no contexto regional e no potencial real de crescimento.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <div class="label">Setor</div>
+        <div class="value">Terraplanagem &amp; Infraestrutura</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Região analisada</div>
+        <div class="value">Sudoeste do Paraná — raio 100 km</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Documento</div>
+        <div class="value">Análise Inicial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. VISÃO GERAL -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-number">01 — Mercado</div>
+    <span class="eyebrow">Visão Geral Regional</span>
+    <h2 class="section-title display">Um mercado em expansão constante — e ainda pouco profissionalizado.</h2>
+    <p class="section-lead">
+      O sudoeste do Paraná vem somando crescimento em todas as frentes que sustentam a demanda do setor.
+      Cada vetor abaixo é um motor contínuo de obras, contratos e oportunidades.
+    </p>
+
+    <div class="grid grid-4">
+      <div class="card">
+        <div class="card-icon">🏗️</div>
+        <h3>Construção Civil</h3>
+        <p>Expansão urbana, novos empreendimentos e loteamentos em alta.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌾</div>
+        <h3>Agronegócio</h3>
+        <p>Cooperativas, agroindústrias e armazenagem agrícola em crescimento.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛣️</div>
+        <h3>Infraestrutura</h3>
+        <p>Pavimentação, drenagem e obras de infraestrutura urbana e rural.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏭</div>
+        <h3>Indústria &amp; Logística</h3>
+        <p>Barracões, condomínios industriais e logística regional ativos.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:48px">
+      <h3 style="font-family:'Space Grotesk';font-size:20px;margin-bottom:20px;color:var(--text-dim)">
+        Demanda contínua para:
+      </h3>
+      <div class="pillar-list">
+        <div class="pillar">Terraplanagem</div>
+        <div class="pillar">Drenagem</div>
+        <div class="pillar">Compactação</div>
+        <div class="pillar">Preparação de solo</div>
+        <div class="pillar">Pavimentação</div>
+        <div class="pillar">Obras de infraestrutura</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. POTENCIAL ECONÔMICO -->
+<section>
+  <div class="container">
+    <div class="section-number">02 — Geografia</div>
+    <span class="eyebrow">Potencial Econômico</span>
+    <h2 class="section-title display">Cidades estratégicas em um raio de até 100 km.</h2>
+    <p class="section-lead">
+      O território de atuação concentra polos econômicos, agroindustriais e tecnológicos
+      que se reforçam mutuamente — criando uma malha contínua de demanda.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="city-card">
+        <div class="city-name">Pato Branco</div>
+        <ul>
+          <li>+95 mil habitantes</li>
+          <li>Polo tecnológico regional</li>
+          <li>Forte crescimento imobiliário</li>
+          <li>Expansão industrial e logística</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Francisco Beltrão</div>
+        <ul>
+          <li>+96 mil habitantes</li>
+          <li>Um dos maiores polos do sudoeste</li>
+          <li>Crescimento urbano acelerado</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Palmas</div>
+        <ul>
+          <li>Forte presença agroindustrial</li>
+          <li>Expansão de infraestrutura rural</li>
+          <li>Demanda logística crescente</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Dois Vizinhos</div>
+        <ul>
+          <li>Agro forte</li>
+          <li>Expansão urbana</li>
+          <li>Novos empreendimentos</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Coronel Vivida</div>
+        <ul>
+          <li>Crescimento regional</li>
+          <li>Obras rurais e expansão agrícola</li>
+        </ul>
+      </div>
+      <div class="city-card">
+        <div class="city-name">Mangueirinha &amp; Chopinzinho</div>
+        <ul>
+          <li>Pavimentação e infraestrutura</li>
+          <li>Demanda contínua por obras</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pull-quote">
+  <p class="display">
+    O mercado regional é vasto — mas digitalmente, ainda
+    <em>quase ninguém domina o jogo.</em>
+  </p>
+</div>
+
+<!-- 3. CENÁRIO ATUAL -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-number">03 — Setor</div>
+    <span class="eyebrow">Cenário Atual</span>
+    <h2 class="section-title display">Setor maduro na operação. Imaturo na marca.</h2>
+
+    <div class="split" style="margin-top:48px">
+      <div class="split-col">
+        <h3><span class="icon">⚠️</span> Como o mercado está hoje</h3>
+        <ul class="checklist">
+          <li>Pouco profissionalizado digitalmente</li>
+          <li>Fortemente dependente de indicação</li>
+          <li>Foco exclusivo na operação</li>
+          <li>Posicionamento de marca fraco</li>
+          <li>Não domina Google nem busca regional</li>
+          <li>Não constrói autoridade nem percepção premium</li>
+        </ul>
+      </div>
+      <div class="split-col">
+        <h3><span class="icon">🎯</span> A oportunidade que isso cria</h3>
+        <ul class="checklist">
+          <li>Construir marca forte e diferenciada</li>
+          <li>Gerar autoridade regional consistente</li>
+          <li>Transmitir estrutura e escala visualmente</li>
+          <li>Dominar presença em todas as cidades-alvo</li>
+          <li>Atrair contratos maiores e mais qualificados</li>
+          <li>Tornar-se referência antes da concorrência reagir</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. RAMOS - PONTOS FORTES -->
+<section>
+  <div class="container">
+    <div class="section-number">04 — Ramos Terraplanagem</div>
+    <span class="eyebrow">Análise da Empresa</span>
+    <h2 class="section-title display">A Ramos já parte de um patamar acima da média.</h2>
+    <p class="section-lead">
+      A operação, o maquinário e a presença visível já entregam mais do que a maioria dos concorrentes regionais.
+      Esse é o ativo a ser potencializado.
+    </p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Operação Robusta</h3>
+        <ul>
+          <li>Estrutura operacional sólida</li>
+          <li>Maquinário forte</li>
+          <li>Capacidade técnica visível</li>
+          <li>Experiência prática consolidada</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Presença Digital Inicial</h3>
+        <ul>
+          <li>Site transmite credibilidade</li>
+          <li>Profissionalismo aparente</li>
+          <li>Comunica confiança ao mercado</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📸</div>
+        <h3>Instagram Ativo</h3>
+        <ul>
+          <li>Execução real em obras</li>
+          <li>Máquinas em operação</li>
+          <li>Demonstra atividade contínua</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pull-quote" style="margin-top:80px">
+      <p class="display">
+        Hoje a empresa parece <em>mais operacional</em> do que estratégica.<br>
+        <span class="hl">A estrutura é maior do que a comunicação transmite.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OPORTUNIDADES DIGITAIS -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-number">05 — Crescimento Digital</div>
+    <span class="eyebrow">Oportunidades Identificadas</span>
+    <h2 class="section-title display">Dois canais ainda dominam o jogo regional — e estão abertos.</h2>
+
+    <div class="grid grid-2" style="margin-top:48px">
+      <div class="card">
+        <div class="card-icon">🔎</div>
+        <h3>Google Regional</h3>
+        <p style="margin-bottom:16px">
+          Poucas empresas da região trabalham SEO local, posicionamento regional,
+          Google Meu Negócio ou autoridade orgânica.
+        </p>
+        <p style="color:var(--text);font-weight:600;margin-bottom:10px">Espaço para dominar buscas como:</p>
+        <ul>
+          <li>Terraplanagem em [cidade]</li>
+          <li>Pavimentação regional</li>
+          <li>Drenagem &amp; preparação de solo</li>
+          <li>Locação de máquinas pesadas</li>
+          <li>Infraestrutura industrial</li>
+          <li>Obras industriais &amp; rurais</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3>Instagram Estratégico</h3>
+        <p style="margin-bottom:16px">
+          A maioria apenas posta fotos soltas de máquinas. Não há narrativa, autoridade nem identidade visual diferenciada.
+        </p>
+        <p style="color:var(--text);font-weight:600;margin-bottom:10px">Espaço para produzir:</p>
+        <ul>
+          <li>Antes e depois de obras</li>
+          <li>Vídeos de execução &amp; drone</li>
+          <li>Bastidores e estrutura</li>
+          <li>Diferenciais técnicos</li>
+          <li>Conteúdo institucional forte</li>
+          <li>Storytelling operacional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CONCORRÊNCIA + CLIENTES -->
+<section>
+  <div class="container">
+    <div class="section-number">06 — Mercado</div>
+    <span class="eyebrow">Concorrência &amp; Demanda</span>
+    <h2 class="section-title display">A concorrência ainda não acordou. A demanda já está aqui.</h2>
+
+    <div class="split" style="margin-top:48px">
+      <div class="split-col">
+        <h3><span class="icon">🏁</span> Concorrência regional hoje</h3>
+        <ul class="checklist">
+          <li>Posicionamento fraco</li>
+          <li>Baixa autoridade visual</li>
+          <li>Pouca estratégia digital</li>
+          <li>Branding limitado</li>
+          <li>Comunicação genérica e repetitiva</li>
+        </ul>
+        <p style="margin-top:20px;color:var(--accent-soft);font-weight:600">
+          Quem dominar presença digital, autoridade e marketing regional tende a se tornar referência no setor.
+        </p>
+      </div>
+      <div class="split-col">
+        <h3><span class="icon">👥</span> Potenciais clientes B2B</h3>
+        <ul class="checklist">
+          <li>Construtoras &amp; loteadoras</li>
+          <li>Cooperativas &amp; agroindústrias</li>
+          <li>Barracões e galpões logísticos</li>
+          <li>Armazenagem agrícola</li>
+          <li>Condomínios industriais</li>
+          <li>Obras rurais &amp; pavimentação</li>
+          <li>Infraestrutura urbana</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PONTOS CRÍTICOS -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-number">07 — Diagnóstico</div>
+    <span class="eyebrow">Pontos Críticos Identificados</span>
+    <h2 class="section-title display">Onde está, hoje, a vulnerabilidade — e onde está a alavanca.</h2>
+
+    <div class="crit-grid" style="margin-top:48px">
+      <div class="crit-item">
+        <div class="crit-num">01</div>
+        <div class="crit-body">
+          <h4>Dependência excessiva de indicação</h4>
+          <p>Networking e contatos antigos funcionam, mas limitam escalabilidade. Sem presença digital forte, a empresa depende do mercado lembrar dela — e fica vulnerável a concorrentes mais modernos.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">02</div>
+        <div class="crit-body">
+          <h4>Posicionamento digital subaproveitado</h4>
+          <p>A comunicação atual mostra operação e máquinas, mas ainda não transmite liderança regional, escala nem autoridade premium. Falta narrativa estratégica e posicionamento de marca.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">03</div>
+        <div class="crit-body">
+          <h4>Falta de domínio regional no Google</h4>
+          <p>O setor tem pouca concorrência digital forte — é oportunidade, mas também risco. Quem começar a dominar Google, SEO local e mapas captura grande parte das oportunidades futuras.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">04</div>
+        <div class="crit-body">
+          <h4>Mercado caminhando para mais competitivo</h4>
+          <p>O crescimento da região atrai novos concorrentes, empresas maiores e grupos mais estruturados de fora. Quem não fortalecer marca e percepção pode perder espaço gradualmente.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">05</div>
+        <div class="crit-body">
+          <h4>Ausência de estratégia de autoridade</h4>
+          <p>A maioria do setor só mostra máquinas e obras. Poucas trabalham posicionamento premium, autoridade técnica e percepção de escala — fazendo com que apareçam menores do que realmente são.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">06</div>
+        <div class="crit-body">
+          <h4>Potencial comercial pouco explorado digitalmente</h4>
+          <p>Demanda regional forte em construtoras, cooperativas, agroindústrias, loteadoras e galpões logísticos — mas grande parte dessas oportunidades ainda não é captada pelo digital.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">07</div>
+        <div class="crit-body">
+          <h4>Risco de comunicação genérica</h4>
+          <p>Boa parte do setor usa as mesmas fotos, mesma linguagem e mesma comunicação operacional. Sem diferenciação, o mercado enxerga todas como "mais uma terraplanagem".</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">08</div>
+        <div class="crit-body">
+          <h4>Presença institucional pode evoluir</h4>
+          <p>Site e Instagram existem, mas há espaço claro para evoluir posicionamento institucional, branding, apresentação comercial e comunicação estratégica — impactando fechamento de contratos maiores.</p>
+        </div>
+      </div>
+      <div class="crit-item">
+        <div class="crit-num">09</div>
+        <div class="crit-body">
+          <h4>Falta de estratégia visual de escala</h4>
+          <p>Empresas de máquinas pesadas precisam transmitir potência, estrutura e capacidade. Vídeos institucionais, drone, obras grandes e storytelling operacional geram autoridade instantânea e percepção de empresa maior.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ESTRATÉGIA DE CRESCIMENTO -->
+<section>
+  <div class="container">
+    <div class="section-number">08 — Estratégia</div>
+    <span class="eyebrow">Possível Caminho</span>
+    <h2 class="section-title display">Três frentes que, juntas, viram liderança de mercado.</h2>
+
+    <div class="grid grid-3" style="margin-top:48px">
+      <div class="card">
+        <div class="card-icon">📍</div>
+        <h3>Posicionamento Regional</h3>
+        <ul>
+          <li>Sudoeste do Paraná como território</li>
+          <li>Cidades estratégicas mapeadas</li>
+          <li>Polos industriais priorizados</li>
+          <li>Regiões de expansão cobertas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Construção de Autoridade</h3>
+        <ul>
+          <li>Branding forte e consistente</li>
+          <li>Prova social estruturada</li>
+          <li>Presença visual de impacto</li>
+          <li>Autoridade digital e conteúdo técnico</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>Estratégia Comercial</h3>
+        <ul>
+          <li>Percepção de estrutura ampliada</li>
+          <li>Presença forte no Google</li>
+          <li>Comunicação institucional clara</li>
+          <li>Captação regional sistemática</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="conclusion">
+  <div class="conclusion-inner">
+    <span class="eyebrow">Conclusão Estratégica</span>
+    <h2 class="display">
+      Transformar força operacional em<br>
+      <span class="highlight">domínio de mercado</span> e<br>
+      <span class="highlight">autoridade regional.</span>
+    </h2>
+    <p>
+      A operação já existe. A estrutura já existe. A experiência já existe.<br>
+      O próximo nível não é operacional — é de marca, percepção e posicionamento.
+    </p>
+
+    <div class="outcomes">
+      <div class="outcome">
+        <span class="icon">📊</span>
+        <div class="text">Aumentar percepção de valor</div>
+      </div>
+      <div class="outcome">
+        <span class="icon">🤝</span>
+        <div class="text">Atrair melhores contratos</div>
+      </div>
+      <div class="outcome">
+        <span class="icon">🏢</span>
+        <div class="text">Fortalecer a marca regionalmente</div>
+      </div>
+      <div class="outcome">
+        <span class="icon">🚀</span>
+        <div class="text">Crescer com consistência</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <h2 class="display">Pronto pra transformar isso em plano de ação?</h2>
+      <p>Esse diagnóstico é o ponto de partida. O próximo passo é desenhar, junto, como a Ramos Terraplanagem vai virar referência no sudoeste do Paraná.</p>
+      <a href="#" class="cta-btn">Conversar sobre o próximo passo →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">Diagnóstico Estratégico — Ramos Terraplanagem</div>
+    <div>Análise inicial · Sudoeste do Paraná · Documento confidencial</div>
+  </div>
+</footer>
+
+</body>
+</html>
